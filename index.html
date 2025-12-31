@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ถึงส้ม 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <style>
+ body {
+  margin: 0;
+  font-family: sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 360px;
+  width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.5;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  margin-top: 10px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slider img {
+  min-width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.love-text {
+  margin-top: 12px;
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.5;
+}
+
+.floating {
+  position: absolute;
+  bottom: -50px;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0); opacity: 1; }
+  100% { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>ถึงส้ม 💌</h1>
+  <p>
+    วันนี้วันที่ 1 ไม่มีไรมาก ควยยยยยยยยยยยยยยย
+  </p>
+  <button onclick="goLove()">กดไปหน้าถัดไป ➜</button>
+</div>
+
+<script>
+  function goLove() {
+    const card = document.getElementById("card");
+    card.innerHTML = `
+      <h1>ถึงส้ม ❤️</h1>
+
+      <div class="slider">
+        <img src="love1.jpg">
+        <img src="love2.PNG">
+        <img src="love3.JPG">
+        <img src="love4.JPG">
+        <img src="love5.JPG">
+      </div>
+
+      <div class="love-text">
+        happt new year นะไอ้อ้วน 
+      </div>
+    `;
+  }
+
+  const emojis = ["❤️", "💖", "💘", "✨", "🌸"];
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.className = "floating";
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.fontSize = (Math.random() * 20 + 16) + "px";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 6000);
+  }, 500);
+</script>
+
+</body>
+</html>
